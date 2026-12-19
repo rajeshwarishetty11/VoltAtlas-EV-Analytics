@@ -1,0 +1,30 @@
+{
+  "model": 1,
+  "battery": 2,
+  "wheel": 19,
+  "rack": false,
+  "load": 90,
+  "grid": 1,
+  "annual": 15000,
+  "body": 6,
+  "packCO2": 75,
+  "gasBuild": 6.3,
+  "fuel": 7.5,
+  "legs": [
+    {
+      "km": 120,
+      "speed": 75,
+      "temp": 24
+    },
+    {
+      "km": 235,
+      "speed": 110,
+      "temp": 32
+    },
+    {
+      "km": 145,
+      "speed": 90,
+      "temp": 19
+    }
+  ]
+}

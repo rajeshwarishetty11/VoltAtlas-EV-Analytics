@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Volt Atlas • EV studio</title><link rel="stylesheet" href="/style.css"><link rel="icon" href="data:,"></head>
+<body><header><div><b class="brand"><i>ϟ</i> VOLT ATLAS</b><span class="tag">EV SIMULATION STUDIO</span></div><nav><button id="history">Saved trips</button><button id="save" class="mint">Save trip +</button></nav></header>
+<main><div class="top"><div><small>01 &nbsp; / &nbsp; ROAD LAB</small><h1>Build your drive</h1></div>
+<div class="presets"><button id="coast">Coastal run</button><button id="winter">Winter pass</button><button id="freight">Cargo shift</button></div></div>
+<div id="notice" role="status"></div>
+<div class="workspace"><aside>
+<h2>Vehicle setup</h2>
+<label>Model<select id="model"></select></label>
+<div class="pair"><label>Battery<select id="battery"></select></label><label>Wheels<select id="wheel"><option>17</option><option selected>19</option><option>21</option></select></label></div>
+<div class="row"><label><input type="checkbox" id="rack"> Roof rack</label><label>Paint <input id="paint" type="color" value="#70f2ce"></label></div>
+<label>Payload <output id="loadO"></output><input type="range" id="load" min="0" max="500" step="10"></label>
+<hr><h2>Trip segments</h2>
+<div id="legs"></div>
+<label>Electricity region<select id="grid"></select></label><p id="factor"></p>
+<button id="data">+ Add grid or charger</button>
+</aside>
+<section>
+<article class="hero"><canvas id="road" aria-label="Animated EV showing air flow, speed and changing climate"></canvas>
+<div class="hud"><div><small id="mode">DRIVE</small><strong id="velocity"></strong></div><div class="right"><small id="weather"></small><strong id="soc"></strong><div class="battery"><div id="fill"></div></div></div></div>
+<div class="transport"><button id="play">Pause</button><button id="replay" aria-label="Restart">↺</button><input type="range" id="scrub" min="0" max="1000" value="0" aria-label="Trip playback"><span id="distance"></span></div></article>
+<div class="kpis" id="stats"></div>
+<article><div class="row"><h2>Charging itinerary</h2><small id="dwell"></small></div><div id="stops"></div><p>90% start · 10% reserve · 4 min plug-in per stop · simulated corridor</p></article>
+<article class="coach"><small>✦ &nbsp; AI EFFICIENCY COACH</small><h2 id="advice"></h2><p id="evidence"></p><button id="apply">Apply slower speeds</button></article>
+</section></div>
+<div class="top"><div><small>02 &nbsp; / &nbsp; BATTERY &amp; EMISSIONS</small><h1>Behind the numbers</h1></div><button id="export">Export telemetry CSV ↓</button></div>
+<div class="grid"><article><h2>Live energy use</h2><p id="force"></p><div id="bars"></div></article>
+<article><h2>DC charging curve</h2><p>Battery acceptance in kW by state of charge</p><canvas id="charge"></canvas><p>Station output can limit the rate. Taper begins above 55%.</p></article></div>
+<article class="carbon"><div><small>CARBON COMPARISON</small><h2>Gas vs. EV break-even year</h2><strong id="year"></strong><p id="savings"></p>
+<label>Annual distance (km)<input id="annual" type="number" min="1000" max="100000"></label>
+<label>Petrol use (L/100 km)<input id="fuel" type="number" min="2" max="25" step=".1"></label>
+<details><summary>Manufacturing assumptions</summary><label>EV without pack (t CO₂e)<input id="body" type="number" step=".1"></label><label>Battery (kg CO₂e/kWh)<input id="packCO2" type="number"></label><label>Petrol vehicle (t CO₂e)<input id="gasBuild" type="number" step=".1"></label></details></div>
+<div><p><b class="green">● EV</b> &nbsp; <b class="gold">● Petrol</b> &nbsp; Cumulative tonnes · years 0–15</p><canvas id="carbon"></canvas><p id="rates"></p></div></article>
+<details class="method"><summary>Model, AI training &amp; data sources</summary>
+<p>All vehicles, charger locations and manufacturing inputs are illustrative. This is a virtual test track. The grid selection applies to all charging, including the starting battery. For India, add a sourced local g CO₂e/kWh value. Annual regional averages cannot represent hourly generation.</p>
+<p>Level ground, constant segment speed, 91% drivetrain efficiency, 90% charging efficiency. No elevation, wind, traffic, regeneration, battery degradation or cold charging effects. Charging targets are discretised. AI uses 12 regression trees trained locally on 2,400 synthetic examples. It ranks speed reductions within a 15% driving-time allowance. Physics verifies savings before display.</p>
+<p>Manufacture plus electricity generation vs. manufacture plus petrol tailpipe CO₂. Excludes upstream fuel supply, transmission losses, maintenance and disposal. This is a screening estimate, not a complete life-cycle assessment.</p>
+<a href="https://www.epa.gov/egrid/summary-data">EPA eGRID 2023</a> · <a href="https://www.epa.gov/greenvehicles/greenhouse-gas-emissions-typical-passenger-vehicle">EPA petrol emissions</a></details>
+<footer>VOLT ATLAS &nbsp; / &nbsp; Local prototype &nbsp; · &nbsp; Illustrative vehicles and stations &nbsp; · &nbsp; No live navigation</footer>
+</main>
+<dialog id="panel"><button id="close">Close ×</button><h2>Local database</h2><div id="saved"></div>
+<form id="addGrid"><h3>Add electricity region</h3><input name="name" placeholder="Region and source year" maxlength="45" required><input name="factor" type="number" min="0" max="2000" step="any" placeholder="g CO₂e/kWh" required><button>Add region</button></form>
+<form id="addStation"><h3>Add charging station</h3><input name="name" placeholder="Station name" maxlength="45" required><input name="km" type="number" min="1" max="999" placeholder="Distance from start (km)" required><input name="kw" type="number" min="10" max="400" placeholder="Charger kW" required><button>Add station</button></form><p id="msg"></p></dialog>
+<script src="/road.js"></script><script src="/app.js"></script></body></html>

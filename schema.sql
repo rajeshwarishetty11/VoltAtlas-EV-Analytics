@@ -1,0 +1,22 @@
+CREATE TABLE IF NOT EXISTS EV_Models(
+ id INTEGER PRIMARY KEY, name TEXT UNIQUE, body_kg REAL, cd REAL, area_m2 REAL, rolling REAL);
+CREATE TABLE IF NOT EXISTS Battery_Specs(
+ id INTEGER PRIMARY KEY, usable_kwh REAL UNIQUE, mass_kg REAL, peak_kw REAL);
+CREATE TABLE IF NOT EXISTS Charging_Stations(
+ id INTEGER PRIMARY KEY, name TEXT UNIQUE NOT NULL, km INTEGER UNIQUE CHECK(km BETWEEN 1 AND 999), kw REAL CHECK(kw BETWEEN 10 AND 400));
+CREATE TABLE IF NOT EXISTS Grid_Emissions(
+ id INTEGER PRIMARY KEY, name TEXT UNIQUE NOT NULL, g_kwh REAL CHECK(g_kwh BETWEEN 0 AND 2000), source TEXT);
+CREATE TABLE IF NOT EXISTS Trips(
+ id INTEGER PRIMARY KEY, created TEXT DEFAULT CURRENT_TIMESTAMP, model INTEGER REFERENCES EV_Models,
+ battery INTEGER REFERENCES Battery_Specs, grid INTEGER REFERENCES Grid_Emissions, settings TEXT, result TEXT);
+INSERT OR IGNORE INTO EV_Models VALUES (1,'Vela Sport',1390,0.235,2.24,0.0095),(2,'Tide Cross',1630,0.29,2.66,0.011),(3,'Porter Cargo',1930,0.34,3.1,0.012);
+INSERT OR IGNORE INTO Battery_Specs VALUES(1,48,310,105),(2,68,430,160),(3,88,550,215);
+INSERT OR IGNORE INTO Charging_Stations(name,km,kw) VALUES
+('Marina',65,90),('Willow',130,160),('Ridge',195,75),('Summit',260,250),('Orchard',325,120),('Quarry',390,180),('Pines',455,150),('Lake',520,200),('Estuary',585,100),('Valley',650,175),('River',715,160),('Harbour',780,90),('Plateau',845,200),('Prairie',910,110),('Bay',975,150);
+-- eGRID2023 total output CO2e, lb/MWh converted to g/kWh
+INSERT OR IGNORE INTO Grid_Emissions(name,g_kwh,source) VALUES
+('California • CAMX',429.983*0.45359237,'EPA eGRID 2023'),
+('Texas • ERCT',736.629*0.45359237,'EPA eGRID 2023'),
+('Upstate NY • NYUP',242.776*0.45359237,'EPA eGRID 2023'),
+('Midwest • MROE',1404.963*0.45359237,'EPA eGRID 2023'),
+('Southwest • AZNM',706.189*0.45359237,'EPA eGRID 2023');
